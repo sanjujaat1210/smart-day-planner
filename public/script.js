@@ -21,7 +21,7 @@ function setStatus(msg, isError) {
 
 function validate(location, date) {
   const v = location.trim();
-  if (v.length < 2) return 'Enter at least 2 characters for the suburb or postcode.';
+  if (v.length < 2) return 'Enter at least 2 characters for the suburb.';
   if (v.length > 60) return 'That location is too long. Use 60 characters or fewer.';
   if (!/^[\p{L}\p{N}\s.,'\-]+$/u.test(v)) return 'Use only letters, numbers, spaces and basic punctuation.';
   if (!date) return 'Choose a date.';

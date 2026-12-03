@@ -156,7 +156,7 @@ module.exports = async function handler(req, res) {
 
   const location = validateLocation((req.query || {}).location);
   const date = validateDate((req.query || {}).date);
-  if (!location) return res.status(400).json({ error: 'Enter a suburb or postcode (2-60 letters or numbers).' });
+  if (!location) return res.status(400).json({ error: 'Enter an Australian suburb name (2-60 letters).' });
   if (!date) return res.status(400).json({ error: `Choose a date from yesterday up to ${MAX_FORECAST_DAYS} days ahead.` });
 
   const key = `${location.toLowerCase()}|${date}`;
@@ -173,7 +173,7 @@ module.exports = async function handler(req, res) {
     console.log(JSON.stringify({ event: 'geocode_failed', reason: e.message }));
     return res.status(502).json({ error: 'The location service is not responding. Please try again shortly.' });
   }
-  if (!loc) return res.status(404).json({ error: `No place found in Australia for "${location}". Check the spelling or try a postcode.` });
+  if (!loc) return res.status(404).json({ error: `No place found in Australia for "${location}". Check the spelling or try a suburb name.` });
 
   // Call both data APIs in parallel; one failing must not break the other.
   const [wRes, aRes] = await Promise.allSettled([getWeather(loc, date), getAir(loc, date)]);
