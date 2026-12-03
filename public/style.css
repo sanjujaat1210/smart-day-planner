@@ -1,0 +1,42 @@
+:root {
+  --paper: #f2f5f6;
+  --ink: #14283a;
+  --harbour: #0e3a5c;
+  --ferry: #0b7a5e;
+  --sand: #e3d5b5;
+  --warn: #8a5a00;
+  --bad: #a3282c;
+  --line: #cdd8de;
+}
+* { box-sizing: border-box; }
+html { font-family: 'Figtree', system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+body { margin: 0; line-height: 1.5; }
+.top { background: var(--harbour); color: #fff; padding: 2rem 1.25rem 1.5rem; }
+.top h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.02em; }
+.top p { margin: 0; max-width: 60ch; color: #d6e4ee; }
+main { max-width: 1000px; margin: 0 auto; padding: 1.25rem; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
+.field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 200px; }
+label { font-weight: 600; font-size: .95rem; }
+input { font: inherit; padding: .6rem .7rem; border: 1px solid #8fa3b0; border-radius: 6px; background: #fff; color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: .65rem 1.3rem; border: 0; border-radius: 6px; background: var(--ferry); color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+#status { min-height: 1.5rem; margin: .8rem 0; font-weight: 600; }
+#status.error { color: var(--bad); }
+.verdict { padding: 1.1rem 1.25rem; border-left: 8px solid var(--ferry); background: #fff; border-radius: 6px; margin-bottom: 1rem; }
+.verdict.Fair { border-color: #d49a00; }
+.verdict.Poor { border-color: var(--bad); }
+.verdict h2 { margin: 0; font-size: 1.5rem; }
+.verdict p { margin: .2rem 0; }
+.verdict ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; align-content: start; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .7rem .85rem; }
+.card .k { font-size: .85rem; color: #4a6072; }
+.card .v { font-size: 1.35rem; font-weight: 700; }
+#map { min-height: 320px; border-radius: 8px; border: 1px solid var(--line); background: var(--sand); }
+.warnings { color: var(--warn); font-weight: 600; padding-left: 1.2rem; }
+.small { font-size: .85rem; color: #4a6072; }
+footer { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
